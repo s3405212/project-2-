@@ -1,0 +1,69 @@
+body {
+  background: #f7f6f3;
+  color: #1f2937;
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.app-nav {
+  background: #1f2937;
+}
+
+.hero {
+  background: linear-gradient(135deg, #1f2937 0%, rgb(19.9697674419, 26.411627907, 35.4302325581) 100%);
+  color: #fff;
+  padding: 5rem 1rem 4rem;
+}
+.hero .hero-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.75rem;
+  color: #e26d5c;
+  margin-bottom: 0.5rem;
+}
+.hero .hero-title {
+  font-size: 3.25rem;
+  font-weight: 800;
+  margin: 0;
+}
+.hero .hero-sub {
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 0.75rem;
+}
+
+.section-head {
+  font-weight: 700;
+  border-left: 4px solid #e26d5c;
+  padding-left: 0.75rem;
+}
+
+.post-card {
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.06);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.post-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+}
+
+.article-title {
+  font-weight: 800;
+}
+
+.article-body {
+  white-space: pre-wrap;
+  line-height: 1.7;
+  font-size: 1.1rem;
+}
+
+.app-footer {
+  background: #1f2937;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+@media (max-width: 576px) {
+  .hero-title {
+    font-size: 2.25rem;
+  }
+}

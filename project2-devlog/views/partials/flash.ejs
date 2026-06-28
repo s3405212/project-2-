@@ -1,0 +1,12 @@
+<div class="container mt-3">
+  <% success && success.forEach(m => { %>
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+      <%= m %><button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+  <% }) %>
+  <% error && error.forEach(m => { %>
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+      <%= m %><button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+  <% }) %>
+</div>

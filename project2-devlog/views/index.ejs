@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('partials/head') %></head>
+<body>
+  <%- include('partials/nav') %>
+  <%- include('partials/flash') %>
+
+  <header class="hero text-center">
+    <div class="container">
+      <p class="hero-eyebrow">A blog for builders</p>
+      <h1 class="hero-title">DevLog</h1>
+      <p class="hero-sub">Short notes on code, shipped from the terminal.</p>
+      <a href="/posts" class="btn btn-light btn-lg mt-2">Browse posts</a>
+      <% if (!currentUser) { %><a href="/signup" class="btn btn-outline-light btn-lg mt-2 ml-2">Start writing</a><% } %>
+    </div>
+  </header>
+
+  <!-- Vue-powered live, filterable feed (components, methods, events, lifecycle hooks) -->
+  <main class="container my-5">
+    <h2 class="section-head">Latest</h2>
+    <div id="feed-app">
+      <div class="btn-group flex-wrap mb-4" role="group">
+        <button
+          v-for="cat in categories"
+          :key="cat"
+          class="btn btn-sm mb-1 mr-1"
+          :class="cat === active ? 'btn-dark' : 'btn-outline-dark'"
+          @click="selectCategory(cat)"
+        >{{ cat }}</button>
+      </div>
+
+      <p v-if="loading" class="text-muted">Loading posts…</p>
+      <p v-else-if="!posts.length" class="text-muted">No posts yet. Be the first to write one.</p>
+
+      <div class="row">
+        <div class="col-md-4 mb-4" v-for="post in posts" :key="post._id">
+          <article class="card post-card h-100">
+            <div class="card-body d-flex flex-column">
+              <span class="badge badge-pill badge-secondary align-self-start mb-2">{{ post.category }}</span>
+              <h5 class="card-title">{{ post.title }}</h5>
+              <p class="card-text text-muted flex-grow-1">{{ excerpt(post.body) }}</p>
+              <a :href="'/posts/' + post._id" class="stretched-link small">Read →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <%- include('partials/footer') %>
+  <%- include('partials/scripts') %>
+  <script src="https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.min.js"></script>
+  <script src="/js/feed.js"></script>
+</body>
+</html>
